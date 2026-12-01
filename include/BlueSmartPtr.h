@@ -141,7 +141,7 @@ public:
 	
 	Class& operator=( Class &&other )
 	{
-		if ( this->p == other.p )
+		if( this->p == other.p )
 		{
 			return *this;
 		}

@@ -139,14 +139,21 @@ public:
 		return *this;
 	}
 	
-	Class& operator=( Class &&other )
+	Class& operator=( Class &&other ) noexcept
 	{
-		if( this->p == other.p )
+		if ( this->p == other.p )
 		{
 			return *this;
 		}
-		this->p = other.p;
+
+		T* old = p;
+		p = other.p;
 		other.p = nullptr;
+		if( old )
+		{
+			reinterpret_cast<IRoot*>( old )->Unlock();
+		}
+
 		return *this;
 	}
 	

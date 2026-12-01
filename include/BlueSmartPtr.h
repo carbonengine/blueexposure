@@ -139,7 +139,7 @@ public:
 		return *this;
 	}
 	
-	Class& operator=( Class &&other ) noexcept
+	Class& operator=( Class &&other )
 	{
 		if ( this->p == other.p )
 		{

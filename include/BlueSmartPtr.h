@@ -145,8 +145,15 @@ public:
 		{
 			return *this;
 		}
-		this->p = other.p;
+
+		T* old = p;
+		p = other.p;
 		other.p = nullptr;
+		if( old )
+		{
+			reinterpret_cast<IRoot*>( old )->Unlock();
+		}
+
 		return *this;
 	}
 	
